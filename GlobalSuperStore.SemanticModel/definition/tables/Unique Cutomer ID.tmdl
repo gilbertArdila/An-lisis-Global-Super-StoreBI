@@ -1,0 +1,37 @@
+table 'Unique Cutomer ID'
+	lineageTag: 4aa8cd6b-4993-4fab-a510-2bed7f994a22
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 88c66418-a663-48d8-a804-37f06e1d17c6
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unique Customer ID'
+		dataType: string
+		lineageTag: 1c31af2b-aaae-4ceb-9606-c28d6c135b38
+		summarizeBy: none
+		sourceColumn: Unique Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Unique Cutomer ID' = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\G_Ardila\OneDrive\Desktop\PowerBI\proyecto 4\Global_Superstore_Dataset.xlsx"), null, true),
+				    Sheet1_Sheet = Origen{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Quitar columna Postal code" = Table.RemoveColumns(#"Encabezados promovidos",{"Postal Code"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Quitar columna Postal code",{{"Row ID", Int64.Type}, {"Order Date", type date}, {"Ship Date", type date}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}, {"Shipping Cost", type number}}),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Tipo cambiado",{"Customer ID", "Customer Name"}),
+				    #"Filas agrupadas" = Table.Group(#"Otras columnas quitadas", {"Customer Name"}, {{"Unique Customer ID", each List.Max([Customer ID]), type text}})
+				in
+				    #"Filas agrupadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

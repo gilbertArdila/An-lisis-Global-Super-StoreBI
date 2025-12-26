@@ -1,0 +1,23 @@
+relationship dd0c8ab0-ec12-4a85-835b-d4a064c28080
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Global super store'.'Order Date'
+	toColumn: LocalDateTable_d1ae9c67-814e-44cf-8072-3a8be6512cfd.Date
+
+relationship b8beea5b-8875-48a7-9015-9624c46ad163
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Global super store'.'Ship Date'
+	toColumn: LocalDateTable_de085965-fd37-43aa-ad3d-d9b0cd19be99.Date
+
+relationship AutoDetected_0b2475b2-fbdf-4e90-b663-570418e14510
+	fromColumn: 'Global super store'.'Customer Name'
+	toColumn: 'Unique Cutomer ID'.'Customer Name'
+
+relationship AutoDetected_ddb461ad-839b-4745-b6f9-5d5a43ffaa60
+	isActive: false
+	fromColumn: 'Frecuencia compras clientes'.'Customer Name'
+	toColumn: 'Unique Cutomer ID'.'Customer Name'
+
+relationship AutoDetected_9e53c258-3f8a-4639-9d07-89580eda1eab
+	fromColumn: 'Global super store'.'Unique Cutomer ID.Unique Customer ID'
+	toColumn: 'Frecuencia compras clientes'.'Unique Cutomer ID.Unique Customer ID'
+

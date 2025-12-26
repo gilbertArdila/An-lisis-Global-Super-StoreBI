@@ -1,0 +1,48 @@
+table ParámetroGananciaFacturación
+	lineageTag: 358dd1c5-4371-434d-b680-372e0b87fee7
+
+	column ParámetroGananciaFacturación
+		lineageTag: b6be8a9a-bd2a-4406-82d1-4f6d4edd5081
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ParámetroGananciaFacturación Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'ParámetroGananciaFacturación Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParámetroGananciaFacturación Campos'
+		isHidden
+		lineageTag: c85e3400-9ff3-491c-ae61-fbc5ddd530b6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ParámetroGananciaFacturación Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParámetroGananciaFacturación Orden'
+		isHidden
+		formatString: 0
+		lineageTag: c6a39ae2-4543-48fc-870a-d0ee0f27d892
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParámetroGananciaFacturación = calculated
+		mode: import
+		source =
+				{
+				    ("Ganancia por año", NAMEOF('Frecuencia compras clientes'[TotalBeneficio]), 0),
+				    ("Facturación por año", NAMEOF('Frecuencia compras clientes'[TotalFacturacion]), 1)
+				}
+
+	annotation PBI_Id = 482f50e172da48c88037e834e073c57d
+

@@ -1,0 +1,26 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Global super store","Frecuencia compras clientes","Unique Cutomer ID"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Global super store'
+ref table DateTableTemplate_f9c2e58e-e3f3-4198-9360-ab257ebd8a33
+ref table LocalDateTable_d1ae9c67-814e-44cf-8072-3a8be6512cfd
+ref table LocalDateTable_de085965-fd37-43aa-ad3d-d9b0cd19be99
+ref table 'Frecuencia compras clientes'
+ref table 'Unique Cutomer ID'
+ref table ParámetroGananciaFacturación
+ref table MetricasProducto
+ref table DisccountAdjustment
+
+ref cultureInfo es-CO
+

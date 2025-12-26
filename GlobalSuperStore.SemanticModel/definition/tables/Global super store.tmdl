@@ -1,0 +1,245 @@
+table 'Global super store'
+	lineageTag: 34674737-bc39-4ca8-ac60-1169ac7aae28
+
+	measure AdjustedProfit = SUMX('Global super store', 'Global super store'[Profit] - 'Global super store'[Sales] * DisccountAdjustment[Valor de DisccountAdjustment])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f68c898b-9210-4c8b-bbaa-ecccd22f18e1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 87a9ed5b-b702-4df8-98d3-5d59e56050d5
+		summarizeBy: count
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: db252a78-4ada-47b3-9f3e-e19bce5ed871
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce57c5eb-ddc5-4f0d-aa89-88f4430454d7
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variación
+			isDefault
+			relationship: dd0c8ab0-ec12-4a85-835b-d4a064c28080
+			defaultHierarchy: LocalDateTable_d1ae9c67-814e-44cf-8072-3a8be6512cfd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 19c3d6e6-a186-41c0-81ac-9b0d7cec0405
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variación
+			isDefault
+			relationship: b8beea5b-8875-48a7-9015-9624c46ad163
+			defaultHierarchy: LocalDateTable_de085965-fd37-43aa-ad3d-d9b0cd19be99.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: f6d43cdc-a6fd-4b52-b446-8d4ed565af14
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 9facb9b9-064f-417a-8ffc-796ff493006b
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: e268446c-3203-4037-bcd8-df6ccc1588f3
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 8e406399-9dca-473b-907f-a89e4e71cb19
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: b841b462-8575-4b5f-aa46-42cd907f40fc
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 16800728-513b-4afc-9a24-854317e48835
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 22f73d57-9f90-4148-96b5-0b819ea9ef3b
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: fed35554-e776-4fd3-bc47-399235b73138
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 0fbaa4ba-b810-4373-aead-a9c9d628b521
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: be42d0fc-6ed3-4fa2-8783-050a5f459b4c
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 0ac8e5bf-0cd8-4127-ada7-b55d3955f1bc
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: e3087aed-c7ba-4d3b-8288-cedcdb9dcf1f
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 3822a9ad-f742-408a-8fce-52a6c7ffc79b
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 8e085b09-2331-4352-bdf8-fa4c02f06d01
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: a3c47b2d-791b-4f98-8350-cfd81c51f3ab
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: e8cdf7f9-503b-49a7-bd9f-65e694ec4f5b
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: 4d661ea2-06fa-4cb4-affd-25c91b821feb
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Shipping Cost'
+		dataType: double
+		lineageTag: d1ff1a92-05d9-4d9c-addb-8ef7b11142fd
+		summarizeBy: sum
+		sourceColumn: Shipping Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Priority'
+		dataType: string
+		lineageTag: 72b33c61-329f-48cd-b919-b65052dffd59
+		summarizeBy: none
+		sourceColumn: Order Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unique Cutomer ID.Unique Customer ID'
+		dataType: string
+		lineageTag: b6b2790f-53e4-4c41-89d1-6c170ef805c3
+		summarizeBy: none
+		sourceColumn: Unique Cutomer ID.Unique Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Global super store' = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\G_Ardila\OneDrive\Desktop\PowerBI\proyecto 4\Global_Superstore_Dataset.xlsx"), null, true),
+				    Sheet1_Sheet = Origen{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Quitar columna Postal code" = Table.RemoveColumns(#"Encabezados promovidos",{"Postal Code"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Quitar columna Postal code",{{"Row ID", Int64.Type}, {"Order Date", type date}, {"Ship Date", type date}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}, {"Shipping Cost", type number}}),
+				    #"Consultas combinadas quitar ID repetidos" = Table.NestedJoin(#"Tipo cambiado", {"Customer Name"}, #"Unique Cutomer ID", {"Customer Name"}, "Unique Cutomer ID", JoinKind.LeftOuter),
+				    #"Se expandió Unique Cutomer ID" = Table.ExpandTableColumn(#"Consultas combinadas quitar ID repetidos", "Unique Cutomer ID", {"Unique Customer ID"}, {"Unique Cutomer ID.Unique Customer ID"})
+				in
+				    #"Se expandió Unique Cutomer ID"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

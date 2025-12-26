@@ -1,0 +1,51 @@
+table MetricasProducto
+	lineageTag: e3e6cbfa-2d9c-4839-8596-2de929cb22cb
+
+	column MetricasProducto
+		lineageTag: de808efd-8291-4bfb-b952-4fb9e450b824
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'MetricasProducto Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'MetricasProducto Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MetricasProducto Campos'
+		isHidden
+		lineageTag: 8157529c-b3ec-4c38-961e-ea67551ca2c6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'MetricasProducto Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MetricasProducto Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 98b70e41-0ccf-4f39-80e0-6db79a77bf72
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MetricasProducto = calculated
+		mode: import
+		source =
+				{
+				    ("Ganancia", NAMEOF('Frecuencia compras clientes'[TotalBeneficio]), 0),
+				    ("Facturación", NAMEOF('Frecuencia compras clientes'[TotalFacturacion]), 1),
+				    ("Pedidos", NAMEOF('Frecuencia compras clientes'[TotalPedidos]), 2),
+				    ("Cantidades", NAMEOF('Frecuencia compras clientes'[TotalQuantity]), 3),
+				    ("Descuentos", NAMEOF('Frecuencia compras clientes'[MediaDiccount]), 4)
+				}
+
+	annotation PBI_Id = b984686ca30a49d69439c06337c8d762
+

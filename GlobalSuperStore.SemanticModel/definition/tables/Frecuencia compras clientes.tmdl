@@ -1,0 +1,146 @@
+table 'Frecuencia compras clientes'
+	lineageTag: 36052d44-4432-40fd-a130-b673c116b4c6
+
+	measure PorcentajeGanancias =
+			
+			DIVIDE(
+				SUM('Global super store'[Profit]),
+				SUM('Global super store'[Sales])
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: cd3f3880-2950-4bfe-a1f5-bda7df82912a
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Suma de Sales dividido por Recuento de Unique Cutomer ID.Unique Customer ID' =
+			
+			DIVIDE(
+				SUM('Global super store'[Sales]),
+				COUNTA('Frecuencia compras clientes'[Unique Cutomer ID.Unique Customer ID])
+			)
+		lineageTag: a1f226cd-7c0b-4171-9372-4aaefe45226f
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FacturacionMediaCliente =
+			
+			DIVIDE(
+				SUM('Global super store'[Sales]),
+				DISTINCTCOUNT('Frecuencia compras clientes'[Unique Cutomer ID.Unique Customer ID])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a354254e-5999-45b1-8da5-d02520971889
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure PromedioGananciaCliente =
+			
+			DIVIDE(
+				SUM('Global super store'[Profit]),
+				DISTINCTCOUNT('Frecuencia compras clientes'[Unique Cutomer ID.Unique Customer ID])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 295514fa-3d0f-404a-8e76-3239e4ca267b
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure TotalBeneficio = sum('Global super store'[Profit])
+		lineageTag: e1802bd7-1cf8-46a0-9628-a970f852d8f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalFacturacion = sum('Global super store'[Sales])
+		lineageTag: fb97be91-6a8e-4b07-be65-5d32c5adb419
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalPedidos = COUNT('Global super store'[Order ID])
+		formatString: 0
+		lineageTag: 0d4e8d1d-3722-4f74-8c13-691dc2e294b0
+
+	measure TotalQuantity = SUM('Global super store'[Quantity])
+		formatString: 0
+		lineageTag: 79872a13-cbe6-4077-8d76-3a0512c64229
+
+	measure MediaDiccount = AVERAGE('Global super store'[Discount]) * 100
+		lineageTag: 53f1c2a9-b16f-47a5-8272-fdeb0017d23c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 00027c52-831a-4f1e-9e83-b3f212118017
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Frecuencia compra'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72b3fa6d-58df-4eaf-9e94-ba51c9251b10
+		summarizeBy: none
+		sourceColumn: Frecuencia compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segmento Frecuencia'
+		dataType: string
+		lineageTag: 9f1e1350-2773-427b-b983-85a156dd8981
+		summarizeBy: none
+		sourceColumn: Segmento Frecuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unique Cutomer ID.Unique Customer ID'
+		dataType: string
+		lineageTag: eb0b83d6-0d3e-4d42-9bb6-7c9a60a3ab61
+		summarizeBy: none
+		sourceColumn: Unique Cutomer ID.Unique Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Frecuencia compras clientes' = m
+		mode: import
+		source =
+				let
+				    Origen = #"Global super store",
+				    #"Filas agrupadas" = Table.Group(Origen, {"Unique Cutomer ID.Unique Customer ID", "Customer Name"}, {{"Frecuencia compra", each Table.RowCount(_), Int64.Type}}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Filas agrupadas", "Segmento Frecuencia", each if [Frecuencia compra] <= 40 then "Baja" else if [Frecuencia compra] <= 80 then "Media" else if [Frecuencia compra] > 20 then "Alta" else null)
+				in
+				    #"Columna condicional agregada"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table DisccountAdjustment
+	lineageTag: b62d39a7-994a-4d66-8f32-2b4389cce985
+
+	measure 'Valor de DisccountAdjustment' = SELECTEDVALUE('DisccountAdjustment'[DisccountAdjustment], 0)
+		lineageTag: 7b4a022f-11d7-45f3-9514-6242778c2fd8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DisccountAdjustment
+		lineageTag: d3dcb8ae-0f2d-4b45-89db-4e5d9c2cca0b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DisccountAdjustment = calculated
+		mode: import
+		source = GENERATESERIES(-0.3, 0.3, 0.01)
+
+	annotation PBI_Id = 82fe78cc9f7f4db4889878eb10d8d4b8
+

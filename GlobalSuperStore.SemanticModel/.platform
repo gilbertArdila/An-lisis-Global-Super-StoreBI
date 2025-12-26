@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "GlobalSuperStore"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6935657-1bb4-4815-b11e-a2a3fce3cf1d"
+  }
+}
